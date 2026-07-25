@@ -1,9 +1,9 @@
 {
-  "name": "handyhub",
+  "name": "handyhub-host",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "prefix": "app",
-  "sourceRoot": "apps/handyhub/src",
+  "prefix": "handyhub",
+  "sourceRoot": "apps/handyhub-host/src",
   "tags": [],
   "targets": {
     "build": {
@@ -13,18 +13,18 @@
       ],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/handyhub",
-        "browser": "apps/handyhub/src/main.ts",
-        "tsConfig": "apps/handyhub/tsconfig.app.json",
+        "outputPath": "dist/apps/handyhub-host",
+        "browser": "apps/handyhub-host/src/main.ts",
+        "tsConfig": "apps/handyhub-host/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/handyhub/public"
+            "input": "apps/handyhub-host/public"
           }
         ],
         "styles": [
-          "apps/handyhub/src/styles.scss"
+          "apps/handyhub-host/src/styles.scss"
         ]
       },
       "configurations": {
@@ -56,10 +56,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "handyhub:build:production"
+          "buildTarget": "handyhub-host:build:production"
         },
         "development": {
-          "buildTarget": "handyhub:build:development"
+          "buildTarget": "handyhub-host:build:development"
         }
       }
     },
@@ -76,9 +76,9 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "handyhub:build",
+        "buildTarget": "handyhub-host:build",
         "port": 4200,
-        "staticFilePath": "dist/apps/handyhub/browser",
+        "staticFilePath": "dist/apps/handyhub-host/browser",
         "spa": true
       }
     }
